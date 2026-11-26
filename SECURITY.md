@@ -1,7 +1,9 @@
 # Güvenlik
 
+**Türkçe · [English](SECURITY.en.md)**
+
 ## Açık bildirme
-Bir güvenlik açığı bulursanız lütfen herkese açık bir issue açmak yerine depo sahibine özel olarak bildirin.
+Bir güvenlik açığı bulursanız lütfen herkese açık bir issue açmak yerine depo sahibine özel olarak bildirin (GitHub → Security → Report a vulnerability).
 
 ## Tehdit modeli
 MailOkuyan, kullanıcıların posta kutularına (okuma, silme, gönderme) erişen bir servistir. Bu yüzden bir hesabın ele geçirilmesi, o kişinin bütün mailleri demektir. Korunması gerekenler:

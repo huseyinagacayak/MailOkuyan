@@ -1,5 +1,7 @@
 # Using MailOkuyan as an agent
 
+*This guide is written in English on purpose: it is meant to be pasted into an agent's instructions. Türkçe açıklama için [README.md](../README.md).*
+
 Give this file to your agent (system prompt, tool description or skill). Replace `BASE` and the key.
 
 If your agent speaks MCP (Claude, Claude Code, most agent frameworks), connect it to `BASE/mcp` with the same

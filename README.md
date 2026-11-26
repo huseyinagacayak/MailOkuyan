@@ -1,9 +1,12 @@
 # MailOkuyan
 
-Bütün posta kutularınızı (Gmail, Outlook, Yandex, iCloud, kendi sunucunuz…) tek bir yerde toplayan, kendi sunucunuzda çalışan bir servis. Mailleri bir web panelinden okursunuz. Aynı mailleri yapay zekâ ajanınız da bir REST API üzerinden okuyup yönetebilir: arama, okundu işaretleme, taşıma, silme, yanıtlama ve gönderme.
+**Türkçe · [English](README.en.md)**
+
+Bütün posta kutularınızı (Gmail, Outlook, Yandex, iCloud, kendi sunucunuz…) tek bir yerde toplayan, kendi sunucunuzda çalışan bir servis. Mailleri bir web panelinden okursunuz. Aynı mailleri yapay zekâ ajanınız da bir REST API ya da MCP bağlayıcısı üzerinden okuyup yönetebilir: arama, okundu işaretleme, taşıma, silme, yanıtlama ve gönderme.
 
 - **Her türlü posta kutusu:** IMAP/SMTP konuşan her servis (hazır ayarlı: Gmail, Yandex, iCloud, Yahoo, Zoho, Fastmail, GMX, AOL, Mail.ru, Proton Bridge) ve Microsoft Graph üzerinden Outlook/Hotmail/Microsoft 365.
 - **Ajanlar için API:** Kapsamlı API anahtarları (`read`, `modify`, `send`, `accounts`), OpenAPI şeması, webhook.
+- **MCP bağlayıcısı:** Claude'a (claude.ai, Claude masaüstü, Claude Code) ya da MCP destekleyen her ajana özel bağlayıcı olarak eklenir.
 - **Çok kullanıcılı:** Herkes kullanıcı adı ve şifreyle girer. Her kullanıcının hesapları, mailleri ve anahtarları ayrıdır.
 - **İsteğe bağlı yapay zekâ:** Claude her yeni maili özetler, önemini ve yapılacak işi çıkarır, oltalama girişimlerini işaretler. Maillerinize soru sorabilirsiniz.
 - **İsteğe bağlı Telegram:** Yeni mail bildirimi, günlük özet ve komutla okuma.
@@ -11,7 +14,7 @@ Bütün posta kutularınızı (Gmail, Outlook, Yandex, iCloud, kendi sunucunuz�
 ## Kurulum (Docker)
 
 ```bash
-git clone <depo-adresi> mailokuyan && cd mailokuyan
+git clone https://github.com/huseyinagacayak/MailOkuyan.git mailokuyan && cd mailokuyan
 cp .env.example .env          # isterseniz düzenleyin
 docker compose up -d --build
 docker compose logs mailokuyan   # ilk kurulum kodunu buradan alın
@@ -96,12 +99,14 @@ Tüm ortam değişkenleri açıklamalarıyla birlikte [.env.example](.env.exampl
 ```
 app/
   main.py, api.py        FastAPI uygulaması ve /api/v1 uç noktaları
+  mcp_server.py          /mcp adresindeki MCP sunucusu
   security.py            şifreleme, oturum, API anahtarları, yetkilendirme
+  netguard.py            SSRF ve girdi denetimleri
   providers/             posta sağlayıcıları (imap_smtp.py, outlook_graph.py, presets.json)
   sync.py                arka planda eşitleme, yapay zekâ incelemesi ve bildirim
   notify.py, ai.py       Telegram/webhook ve Claude
   web/                   panel (HTML/CSS/JS, derleme gerektirmez)
-tests/                   GreenMail ile uçtan uca test
+tests/                   GreenMail ile uçtan uca ve güvenlik testleri
 ```
 - **IMAP/SMTP konuşan yeni bir servis eklemek için** `app/providers/presets.json` dosyasına bir satır eklemeniz yeterli.
 - **Başka türde bir posta kutusu için** (örneğin JMAP ya da Gmail API) `app/providers/base.py` içindeki `Provider` sınıfından türetin ve `providers/__init__.py` içindeki `KINDS` sözlüğüne ekleyin.
