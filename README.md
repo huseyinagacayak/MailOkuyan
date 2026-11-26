@@ -118,3 +118,6 @@ python tests/e2e.py
 python tests/mcp_e2e.py       # MCP bağlayıcısı
 docker compose -f tests/docker-compose.test.yml down -v
 ```
+
+## Lisans
+[MIT](LICENSE). Dilediğiniz gibi kullanabilir, değiştirebilir ve dağıtabilirsiniz; telif ve lisans notunu korumanız yeterli. Yazılım "olduğu gibi", hiçbir garanti olmadan sunulur.

@@ -120,3 +120,6 @@ python tests/e2e.py
 python tests/mcp_e2e.py       # MCP connector
 docker compose -f tests/docker-compose.test.yml down -v
 ```
+
+## License
+[MIT](LICENSE). You may use, modify and distribute it freely as long as you keep the copyright and license notice. The software is provided "as is", without warranty of any kind.
