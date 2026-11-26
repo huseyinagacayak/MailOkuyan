@@ -1,0 +1,31 @@
+# Çalışma verisi: veritabanı, şifreleme anahtarı, günlükler, eski sürümden kalanlar
+veri/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+secret.key
+*.kilit
+
+# Sırlar
+.env
+ayarlar.json
+hesaplar.json
+sirlar.json
+tokenlar/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Editör / sistem
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+.DS_Store

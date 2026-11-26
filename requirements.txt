@@ -1,0 +1,8 @@
+fastapi>=0.156,<1
+uvicorn[standard]>=0.54,<1
+cryptography>=50,<51
+msal>=1.39,<2
+requests>=2.34,<3
+anthropic>=2.14,<3
+tzdata>=2026.2
+mcp>=2.3,<3

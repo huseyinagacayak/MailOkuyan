@@ -1,0 +1,30 @@
+# Uçtan uca test ortamı: MailOkuyan + GreenMail (sahte IMAP/SMTP sunucusu).
+#   docker compose -f tests/docker-compose.test.yml up -d --build
+#   python tests/e2e.py && python tests/mcp_e2e.py && python tests/security_test.py
+#   docker compose -f tests/docker-compose.test.yml down -v
+name: mailokuyan-test
+services:
+  mailokuyan:
+    build: ..
+    environment:
+      MAILOKUYAN_ADMIN_USER: testadmin
+      MAILOKUYAN_ADMIN_PASSWORD: test-sifre-123
+      MAILOKUYAN_SYNC_INTERVAL: "30"
+    ports:
+      - "127.0.0.1:8787:8765"
+    depends_on: [greenmail]
+    # same hardening as the production compose file
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  greenmail:
+    image: greenmail/standalone:2.1.3
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0
+        -Dgreenmail.users=ali:ali-sifre@test.local,veli:veli-sifre@test.local
+        -Dgreenmail.users.login=email -Dgreenmail.verbose
+    ports:
+      - "127.0.0.1:3143:3143"

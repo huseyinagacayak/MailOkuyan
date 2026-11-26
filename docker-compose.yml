@@ -1,0 +1,27 @@
+services:
+  mailokuyan:
+    build: .
+    image: mailokuyan:latest
+    container_name: mailokuyan
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      # Yalnızca bu bilgisayardan erişim. Ağa açmak için "8765:8765" yapın ve önüne HTTPS koyun.
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - mailokuyan-data:/data
+    # Sertleştirme: salt okunur dosya sistemi (yalnızca /data ve /tmp yazılabilir), ek yetki yok.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    # Proton Mail Bridge gibi bilgisayarda çalışan bir servise "host.docker.internal" ile ulaşmak için:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  mailokuyan-data:
